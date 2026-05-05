@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Service - JanSewa on Doorstep</title>
+    <meta name="description" content="Book an appointment for doorstep government services with JanSewa on Doorstep.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2>JanSewa <span>Doorstep</span></h2>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fas fa-hands-helping"></i> JanSewa <span>Doorstep</span></a>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html" class="active btn btn-primary">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>Book a Service</h1>
+        <p>Schedule an agent visit at your preferred date and time.</p>
+    </div>
+
+    <!-- Booking Form -->
+    <section class="section">
+        <div class="form-container" style="max-width: 700px;">
+            <h2 style="text-align: center; color: var(--accent-color); margin-bottom: 30px;">Appointment Form</h2>
+            <form id="mainBookingForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                        <div class="error-msg">Please enter your name</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required>
+                        <div class="error-msg">Please enter a valid 10-digit number</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Complete Address *</label>
+                    <textarea rows="3" placeholder="Enter your house number, street, area, landmark, and pincode" required></textarea>
+                    <div class="error-msg">Please enter your complete address</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Service *</label>
+                    <select required>
+                        <option value="">-- Choose a Service --</option>
+                        <option value="PAN Card">PAN Card (New/Correction)</option>
+                        <option value="Aadhaar Update">Aadhaar Update</option>
+                        <option value="Driving Licence">Driving Licence</option>
+                        <option value="Voter ID">Voter ID</option>
+                        <option value="Passport">Passport Assistance</option>
+                        <option value="Income Certificate">Income Certificate</option>
+                        <option value="Caste Certificate">Caste Certificate</option>
+                        <option value="Domicile Certificate">Domicile Certificate</option>
+                        <option value="Other">Other Certificate</option>
+                    </select>
+                    <div class="error-msg">Please select a service</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Date for Visit *</label>
+                    <input type="date" required min="2026-05-05"> <!-- Setting min to current date based on context -->
+                    <div class="error-msg">Please select a date</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Any special notes or instructions? (Optional)</label>
+                    <textarea rows="2" placeholder="Tell us if you have any specific query or requirement"></textarea>
+                </div>
+
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">* By submitting this form, you agree to pay the standard government fees + agent visit charges. No payment is required until the agent visits.</p>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 15px;">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo" style="color: white; margin-bottom: 15px;"><i class="fas fa-hands-helping"></i> JanSewa <span style="color:var(--primary-color)">Doorstep</span></a>
+                <p>Bringing essential government services right to your home. Trust, reliability, and convenience for every Indian citizen.</p>
+                <p style="margin-top: 10px; font-weight: bold; color: var(--primary-color);">CSC ID NO: 672762360014<br>E-District ID: VLECWSHA70018</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +91 9054775212</p>
+                <p><i class="fas fa-envelope"></i> AS4363603@GMAIL.COM</p>
+                <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+            </div>
+        </div>
+        <p>&copy; 2026 JanSewa on Doorstep. All Rights Reserved.</p>
+    </footer>
+
+    <button id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // Set minimum date to today for the date picker
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[type="date"]');
+            if(dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+    <!-- Chatbase Bot -->
+    <script>
+      window.chatbaseConfig = {
+        chatbotId: "YOUR_CHATBOT_ID_HERE",
+      }
+    </script>
+    <script
+      src="https://www.chatbase.co/embed.min.js"
+      chatbotId="YOUR_CHATBOT_ID_HERE"
+      domain="www.chatbase.co"
+      defer>
+    </script>
+</body>
+</html>
+
+
+
